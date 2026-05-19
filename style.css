@@ -1,0 +1,170 @@
+:root {
+    --bg-start: #ffafbd;
+    --bg-end: #ffc3a0;
+    --accent-pink: #ff4b72;
+    --card-bg: rgba(255, 255, 255, 0.85);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+    font-family: 'Outfit', sans-serif;
+    overflow: hidden;
+}
+
+#hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.app-container {
+    width: 90%;
+    max-width: 460px;
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+/* Screen 1 Layout */
+#screen-one {
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.welcome-text {
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 50px;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+#trigger-btn {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-heart-icon {
+    font-size: 4.5rem;
+    transition: transform 0.2s ease;
+    user-select: none;
+}
+
+#trigger-btn:hover .main-heart-icon {
+    transform: scale(1.1);
+}
+
+#trigger-btn:active .main-heart-icon {
+    transform: scale(0.9);
+}
+
+.pulse-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: rgba(255, 75, 114, 0.3);
+    animation: pulsate 1.8s infinite ease-out;
+}
+
+.tap-hint {
+    color: #ffffff;
+    margin-top: 40px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Screen 2 Layout */
+.hide-element {
+    display: none !important;
+}
+
+#screen-two {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#screen-two.reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.love-card {
+    background: var(--card-bg);
+    padding: 35px 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.card-text {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #444444;
+    text-align: left;
+    margin-bottom: 35px;
+    font-weight: 400;
+}
+
+.card-text p {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.card-text p:last-child {
+    margin-bottom: 0;
+}
+
+.final-question {
+    color: var(--accent-pink);
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* Animations */
+@keyframes pulsate {
+    0% { transform: scale(0.8); opacity: 1; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+.drifting-heart {
+    position: absolute;
+    bottom: -60px;
+    opacity: 0;
+    pointer-events: none;
+    animation: driftUp linear forwards;
+}
+
+@keyframes driftUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
